@@ -1,0 +1,72 @@
+{
+    "name": "silvershop/auth",
+    "description": "Storefront customer authentication for SilverShop: a themeable sign-in + create-account flow that renders inside the shop theme instead of the generic CMS login screen, with a post-auth redirect to the account, an authenticator-agnostic \"other ways to sign in\" seam and a standalone /register page.",
+    "type": "silverstripe-vendormodule",
+    "keywords": [
+        "silverstripe",
+        "silvershop",
+        "ecommerce",
+        "authentication",
+        "login",
+        "register",
+        "account",
+        "security"
+    ],
+    "license": "BSD-3-Clause",
+    "authors": [
+        {
+            "name": "SilverShop Contributors",
+            "homepage": "https://github.com/silvershop/silvershop-auth/graphs/contributors"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "silverstripe/framework": "^6.0",
+        "silverstripe/cms": "^6",
+        "silvershop/core": "^6"
+    },
+    "require-dev": {
+        "cambis/silverstan": "^2.1",
+        "silverstripe/recipe-testing": "^4",
+        "silverstripe/sqlite3": "^4",
+        "squizlabs/php_codesniffer": "^3.0"
+    },
+    "suggest": {
+        "silverstripe/login-forms": "The CMS-styled login screen this module neutralises so Security renders inside the shop theme (kept installed and inert; also required by silverstripe/mfa).",
+        "silverstripe/mfa": "Adds a second-factor step, rendered inside the same login shell.",
+        "silvershop/newsletter": "Shows a GDPR newsletter opt-in checkbox (double opt-in) on the registration form.",
+        "silverstripe/spamprotection": "Adds spam protection (e.g. reCAPTCHA) plus a honeypot to the registration form.",
+        "silvershop/storefront": "Ships the fully styled Security + register templates the module lights up (the module itself only ships functional unstyled fallbacks)."
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "stan": "vendor/bin/phpstan analyse --configuration=phpstan.neon --memory-limit=-1",
+        "lint": "vendor/bin/phpcs",
+        "lint:fix": "vendor/bin/phpcbf"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/recipe-plugin": true,
+            "silverstripe/vendor-plugin": true,
+            "php-http/discovery": false
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "SilverShop\\Auth\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SilverShop\\Auth\\Tests\\": "tests/php/"
+        }
+    },
+    "prefer-stable": true,
+    "minimum-stability": "dev"
+}

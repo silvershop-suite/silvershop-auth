@@ -1,0 +1,28 @@
+fr:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Créer un compte'
+    Lede: 'Créez un compte pour suivre vos commandes et payer plus vite la prochaine fois.'
+    HaveAccount: 'Vous avez déjà un compte ? Se connecter'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'Prénom'
+    Surname: 'Nom'
+    Email: 'E-mail'
+    Password: 'Mot de passe'
+    AgreeTerms: "J'accepte les Conditions générales et la Politique de confidentialité."
+    Newsletter: 'Envoyez-moi les nouveautés, les actualités et des offres occasionnelles.'
+    CreateAccount: 'Créer un compte'
+    CreateFailed: "Désolé, nous n'avons pas pu créer votre compte. Veuillez réessayer."
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: 'Vous êtes déconnecté. À bientôt.'
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: "L'e-mail ou le mot de passe ne correspond pas. Réessayez ou réinitialisez votre mot de passe."
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: "L'e-mail ou le mot de passe ne correspond pas. Réessayez ou réinitialisez votre mot de passe."
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Veuillez confirmer que vous souhaitez vous déconnecter.'
+    LOSTPASSWORDHEADER: 'Réinitialiser votre mot de passe'
+    NOTERESETPASSWORD: "Saisissez l'e-mail utilisé lors de votre inscription et nous vous enverrons un lien pour choisir un nouveau mot de passe."
+    PASSWORDRESETSENTTEXT: "Si un compte existe pour cette adresse, un lien est en route. Il fonctionne une seule fois et expire après 48 heures."
+  SilverShop\Page\AccountPage:
+    Login: "Connectez-vous pour accéder à votre compte. Nouveau ? Créez un compte ci-dessous — ou il sera créé automatiquement lors de votre première commande."
+    LoginAgain: 'Vous avez été déconnecté. Reconnectez-vous ci-dessous pour reprendre où vous en étiez.'

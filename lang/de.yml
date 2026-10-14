@@ -1,0 +1,28 @@
+de:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Konto erstellen'
+    Lede: 'Erstelle ein Konto, um deine Bestellungen zu verfolgen und beim nächsten Mal schneller zu bezahlen.'
+    HaveAccount: 'Schon ein Konto? Anmelden'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'Vorname'
+    Surname: 'Nachname'
+    Email: 'E-Mail'
+    Password: 'Passwort'
+    AgreeTerms: 'Ich stimme den AGB und der Datenschutzerklärung zu.'
+    Newsletter: 'Sende mir neue Produkte, Neuigkeiten und gelegentliche Angebote.'
+    CreateAccount: 'Konto erstellen'
+    CreateFailed: 'Dein Konto konnte nicht erstellt werden. Bitte versuche es erneut.'
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: 'Du bist abgemeldet. Bis bald.'
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: 'E-Mail oder Passwort stimmen nicht. Bitte versuche es erneut oder setze dein Passwort zurück.'
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: 'E-Mail oder Passwort stimmen nicht. Bitte versuche es erneut oder setze dein Passwort zurück.'
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Bitte bestätige, dass du dich abmelden möchtest.'
+    LOSTPASSWORDHEADER: 'Passwort zurücksetzen'
+    NOTERESETPASSWORD: 'Gib die E-Mail-Adresse ein, mit der du dich registriert hast. Wir senden dir einen Link, um ein neues Passwort zu wählen.'
+    PASSWORDRESETSENTTEXT: 'Falls ein Konto zu dieser Adresse existiert, ist ein Link unterwegs. Er funktioniert einmal und läuft nach 48 Stunden ab.'
+  SilverShop\Page\AccountPage:
+    Login: 'Melde dich an, um dein Konto zu sehen. Neu hier? Erstelle unten ein Konto — oder es wird bei deiner ersten Bestellung automatisch erstellt.'
+    LoginAgain: 'Du wurdest abgemeldet. Melde dich unten erneut an, um fortzufahren.'

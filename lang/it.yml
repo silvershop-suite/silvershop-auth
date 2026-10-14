@@ -1,0 +1,28 @@
+it:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Crea un account'
+    Lede: 'Crea un account per seguire i tuoi ordini e pagare più velocemente la prossima volta.'
+    HaveAccount: 'Hai già un account? Accedi'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'Nome'
+    Surname: 'Cognome'
+    Email: 'Email'
+    Password: 'Password'
+    AgreeTerms: 'Accetto i Termini e Condizioni e l''Informativa sulla privacy.'
+    Newsletter: 'Inviami nuovi prodotti, novità e offerte occasionali.'
+    CreateAccount: 'Crea account'
+    CreateFailed: 'Non è stato possibile creare il tuo account. Riprova.'
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: 'Hai effettuato il logout. A presto.'
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: 'Email o password non corrispondono. Riprova o reimposta la password.'
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: 'Email o password non corrispondono. Riprova o reimposta la password.'
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Conferma di voler uscire.'
+    LOSTPASSWORDHEADER: 'Reimposta la password'
+    NOTERESETPASSWORD: "Inserisci l'email con cui ti sei registrato e ti invieremo un link per scegliere una nuova password."
+    PASSWORDRESETSENTTEXT: 'Se esiste un account per questo indirizzo, il link è in arrivo. Funziona una sola volta e scade dopo 48 ore.'
+  SilverShop\Page\AccountPage:
+    Login: 'Accedi per vedere il tuo account. Nuovo qui? Crea un account qui sotto, oppure verrà creato automaticamente al primo ordine.'
+    LoginAgain: 'Hai effettuato il logout. Accedi di nuovo qui sotto per riprendere da dove avevi lasciato.'

@@ -1,0 +1,28 @@
+en:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Create an account'
+    Lede: 'Create an account to track orders and check out faster next time.'
+    HaveAccount: 'Already have an account? Sign in'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'First name'
+    Surname: 'Last name'
+    Email: 'Email'
+    Password: 'Password'
+    AgreeTerms: 'I agree to the Terms & Conditions and Privacy Policy.'
+    Newsletter: 'Email me new products, news and the occasional offer.'
+    CreateAccount: 'Create account'
+    CreateFailed: 'Sorry, we could not create your account. Please try again.'
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: "You're signed out. See you soon."
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: "The email or password doesn't match our records. Please try again, or reset your password."
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: "The email or password doesn't match our records. Please try again, or reset your password."
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Please confirm that you want to sign out.'
+    LOSTPASSWORDHEADER: 'Reset your password'
+    NOTERESETPASSWORD: 'Enter the email you signed up with and we will send you a link to choose a new password.'
+    PASSWORDRESETSENTTEXT: 'If an account exists for that address, a reset link is on its way. It works once and expires after 48 hours.'
+  SilverShop\Page\AccountPage:
+    Login: 'Sign in to see your account. New here? Create an account below — or it is created automatically when you place your first order.'
+    LoginAgain: "You've been signed out. Sign in again below to pick up where you left off."

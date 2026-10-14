@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace SilverShop\Auth;
+
+use SilverStripe\Core\Config\Configurable;
+
+/**
+ * Behaviour switches for silvershop/auth. Configured in `_config/auth.yml`; override per project
+ * in `app/_config/*.yml` under `SilverShop\Auth\AuthConfig`.
+ */
+class AuthConfig
+{
+    use Configurable;
+
+    /**
+     * Neutralise silverstripe/login-forms so Security renders inside the shop theme (see _config.php).
+     * false keeps the stock CMS-styled login screen.
+     */
+    private static bool $frontend_security = true;
+
+    /**
+     * URL segment of the standalone create-account page.
+     */
+    private static string $register_url_segment = 'register';
+
+    /**
+     * Which Security.Authenticators key renders as THE sign-in form (others drop into the slot).
+     */
+    private static string $primary_authenticator = 'default';
+
+    /**
+     * Point default_login_dest / default_reset_password_dest at the AccountPage at runtime
+     * when the project has not already set them.
+     */
+    private static bool $redirect_to_account = true;
+
+    /**
+     * Require the AgreeTerms consent checkbox on registration. When true it is always required;
+     * when false it is required only if a TermsPage is configured.
+     */
+    private static bool $consent_required = true;
+
+    /**
+     * 'auto' = show the newsletter opt-in only when silvershop/newsletter is installed.
+     * 'always' forces it on, 'never' hides it.
+     */
+    private static string $newsletter_optin = 'auto';
+}

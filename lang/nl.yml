@@ -1,0 +1,28 @@
+nl:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Account aanmaken'
+    Lede: 'Maak een account aan om je bestellingen te volgen en de volgende keer sneller af te rekenen.'
+    HaveAccount: 'Heb je al een account? Inloggen'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'Voornaam'
+    Surname: 'Achternaam'
+    Email: 'E-mailadres'
+    Password: 'Wachtwoord'
+    AgreeTerms: 'Ik ga akkoord met de Algemene voorwaarden en het Privacybeleid.'
+    Newsletter: 'Mail me nieuwe producten, nieuws en af en toe een aanbieding.'
+    CreateAccount: 'Account aanmaken'
+    CreateFailed: 'Je account kon niet worden aangemaakt. Probeer het opnieuw.'
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: 'Je bent uitgelogd. Tot snel.'
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: 'Het e-mailadres of wachtwoord klopt niet. Probeer het opnieuw of stel je wachtwoord opnieuw in.'
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: 'Het e-mailadres of wachtwoord klopt niet. Probeer het opnieuw of stel je wachtwoord opnieuw in.'
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Bevestig dat je wilt uitloggen.'
+    LOSTPASSWORDHEADER: 'Wachtwoord opnieuw instellen'
+    NOTERESETPASSWORD: 'Vul het e-mailadres in waarmee je je hebt aangemeld. We sturen je een link om een nieuw wachtwoord te kiezen.'
+    PASSWORDRESETSENTTEXT: 'Als er een account bij dit e-mailadres hoort, is er een herstel-link onderweg. Die werkt één keer en verloopt na 48 uur.'
+  SilverShop\Page\AccountPage:
+    Login: 'Log in om je account te bekijken. Nieuw hier? Maak hieronder een account aan — of het wordt automatisch aangemaakt bij je eerste bestelling.'
+    LoginAgain: 'Je bent uitgelogd. Log hieronder opnieuw in om verder te gaan waar je gebleven was.'

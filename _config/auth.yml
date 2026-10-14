@@ -1,0 +1,31 @@
+---
+Name: silvershop-auth
+After:
+  - '#silvershop'
+---
+SilverShop\Auth\AuthConfig:
+  # Neutralise silverstripe/login-forms so Security renders inside the shop theme's Page.ss.
+  # Set to false to keep the stock CMS-styled login screen (login-forms stays active).
+  frontend_security: true
+  # URL segment of the standalone create-account page (Director rule below).
+  register_url_segment: 'register'
+  # Which Security.Authenticators key renders as THE sign-in form; every other
+  # authenticator's LoginForm drops into the "or continue with" slot.
+  primary_authenticator: 'default'
+  # Point default_login_dest / default_reset_password_dest at the AccountPage at runtime,
+  # unless the project already set them.
+  redirect_to_account: true
+  # Require the AgreeTerms consent checkbox on registration (always when true; otherwise
+  # only when a TermsPage exists). NL/GDPR default: explicit consent.
+  consent_required: true
+  # 'auto' = show the newsletter opt-in only when silvershop/newsletter is installed.
+  newsletter_optin: 'auto'
+SilverStripe\Security\Security:
+  extensions:
+    - SilverShop\Auth\Extension\SecurityExtension
+SilverStripe\Security\MemberAuthenticator\LogoutHandler:
+  extensions:
+    - SilverShop\Auth\Extension\LogoutHandlerExtension
+SilverStripe\Control\Director:
+  rules:
+    'register//$Action/$ID': SilverShop\Auth\Control\RegisterController

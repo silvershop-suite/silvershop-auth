@@ -1,0 +1,28 @@
+es:
+  SilverShop\Auth\Control\RegisterController:
+    Title: 'Crear una cuenta'
+    Lede: 'Crea una cuenta para seguir tus pedidos y pagar más rápido la próxima vez.'
+    HaveAccount: '¿Ya tienes una cuenta? Iniciar sesión'
+  SilverShop\Auth\Form\RegisterForm:
+    FirstName: 'Nombre'
+    Surname: 'Apellidos'
+    Email: 'Correo electrónico'
+    Password: 'Contraseña'
+    AgreeTerms: 'Acepto los Términos y Condiciones y la Política de Privacidad.'
+    Newsletter: 'Envíame nuevos productos, novedades y ofertas ocasionales.'
+    CreateAccount: 'Crear cuenta'
+    CreateFailed: 'No se pudo crear tu cuenta. Inténtalo de nuevo.'
+  SilverShop\Auth\Extension\LogoutHandlerExtension:
+    SignedOut: 'Has cerrado sesión. Hasta pronto.'
+  SilverStripe\Security\Member:
+    ERRORWRONGCRED: 'El correo o la contraseña no coinciden. Inténtalo de nuevo o restablece tu contraseña.'
+  SilverStripe\Security\MemberAuthenticator\MemberAuthenticator:
+    ERRORWRONGCRED: 'El correo o la contraseña no coinciden. Inténtalo de nuevo o restablece tu contraseña.'
+  SilverStripe\Security\Security:
+    CONFIRMLOGOUT: 'Confirma que quieres cerrar sesión.'
+    LOSTPASSWORDHEADER: 'Restablecer tu contraseña'
+    NOTERESETPASSWORD: 'Introduce el correo con el que te registraste y te enviaremos un enlace para elegir una nueva contraseña.'
+    PASSWORDRESETSENTTEXT: 'Si existe una cuenta para esa dirección, el enlace está en camino. Funciona una vez y caduca a las 48 horas.'
+  SilverShop\Page\AccountPage:
+    Login: 'Inicia sesión para ver tu cuenta. ¿Nuevo aquí? Crea una cuenta abajo, o se creará automáticamente al hacer tu primer pedido.'
+    LoginAgain: 'Se ha cerrado tu sesión. Vuelve a iniciar sesión abajo para continuar donde lo dejaste.'
