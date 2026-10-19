@@ -1,5 +1,5 @@
 {
-    "name": "silvershop/auth",
+    "name": "silvershop-suite/auth",
     "description": "Storefront customer authentication for SilverShop: a themeable sign-in + create-account flow that renders inside the shop theme instead of the generic CMS login screen, with a post-auth redirect to the account, an authenticator-agnostic \"other ways to sign in\" seam and a standalone /register page.",
     "type": "silverstripe-vendormodule",
     "keywords": [
@@ -38,9 +38,9 @@
     "suggest": {
         "silverstripe/login-forms": "The CMS-styled login screen this module neutralises so Security renders inside the shop theme (kept installed and inert; also required by silverstripe/mfa).",
         "silverstripe/mfa": "Adds a second-factor step, rendered inside the same login shell.",
-        "silvershop/newsletter": "Shows a GDPR newsletter opt-in checkbox (double opt-in) on the registration form.",
+        "silvershop-suite/newsletter": "Shows a GDPR newsletter opt-in checkbox (double opt-in) on the registration form.",
         "silverstripe/spamprotection": "Adds spam protection (e.g. reCAPTCHA) plus a honeypot to the registration form.",
-        "silvershop/storefront": "Ships the fully styled Security + register templates the module lights up (the module itself only ships functional unstyled fallbacks)."
+        "silvershop-suite/storefront": "Ships the fully styled Security + register templates the module lights up (the module itself only ships functional unstyled fallbacks)."
     },
     "scripts": {
         "test": "vendor/bin/phpunit",

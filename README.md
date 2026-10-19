@@ -1,4 +1,4 @@
-# silvershop/auth
+# silvershop-suite/auth
 
 Storefront customer authentication for [SilverShop](https://github.com/silvershop/silvershop-core).
 
@@ -12,7 +12,7 @@ to their account after signing in, and exposes an **authenticator-agnostic "othe
 so social / passwordless methods slot in without template changes.
 
 The module ships functional, unstyled fallback templates so it works on any theme (including the
-Silverstripe starter theme). [`silvershop/storefront`](https://github.com/silvershop/silvershop-storefront)
+Silverstripe starter theme). [`silvershop-suite/storefront`](https://github.com/silvershop/silvershop-storefront)
 ships the fully styled templates.
 
 ## Requirements
@@ -26,7 +26,7 @@ Optional (soft dependencies, picked up automatically when present):
 - `silverstripe/login-forms` — neutralised so the theme can render the login screen (kept installed and
   inert; also required by `silverstripe/mfa`).
 - `silverstripe/mfa` — the second-factor step renders inside the same login shell.
-- `silvershop/newsletter` — adds a GDPR newsletter opt-in (double opt-in) to the registration form.
+- `silvershop-suite/newsletter` — adds a GDPR newsletter opt-in (double opt-in) to the registration form.
 - `silverstripe/spamprotection` — adds spam protection + a honeypot to the registration form.
 
 ## How it works
@@ -66,13 +66,13 @@ SilverShop\Auth\AuthConfig:
   primary_authenticator: 'default' # which Security.Authenticators key is THE sign-in form
   redirect_to_account: true        # default_login_dest / default_reset_password_dest -> AccountPage
   consent_required: true           # require the AgreeTerms checkbox on registration
-  newsletter_optin: 'auto'         # auto | always | never (auto = when silvershop/newsletter is installed)
+  newsletter_optin: 'auto'         # auto | always | never (auto = when silvershop-suite/newsletter is installed)
 ```
 
 ## Theming guide
 
 The module owns the flow + config; your theme owns the look. Override these template paths in your theme
-(`silvershop/storefront` already does):
+(`silvershop-suite/storefront` already does):
 
 | Screen | Template path (under `templates/`) |
 |---|---|
