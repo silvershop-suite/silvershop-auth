@@ -1,7 +1,7 @@
 <?php
 
 /**
- * silvershop/auth — login-forms neutraliser (PLAN-storefront-auth §4.2, option C).
+ * silvershop-suite/auth — login-forms neutraliser (PLAN-storefront-auth §4.2, option C).
  *
  * silverstripe/login-forms adds an EnablerExtension to Security that, for every Security action,
  * swaps the theme list for its own CMS-styled theme and removes Security::page_class — so the

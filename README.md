@@ -12,7 +12,7 @@ to their account after signing in, and exposes an **authenticator-agnostic "othe
 so social / passwordless methods slot in without template changes.
 
 The module ships functional, unstyled fallback templates so it works on any theme (including the
-Silverstripe starter theme). [`silvershop-suite/storefront`](https://github.com/silvershop/silvershop-storefront)
+Silverstripe starter theme). [`silvershop-suite/storefront`](https://github.com/silvershop-suite/silvershop-storefront)
 ships the fully styled templates.
 
 ## Requirements

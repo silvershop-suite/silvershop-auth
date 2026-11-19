@@ -7,7 +7,7 @@ namespace SilverShop\Auth;
 use SilverStripe\Core\Config\Configurable;
 
 /**
- * Behaviour switches for silvershop/auth. Configured in `_config/auth.yml`; override per project
+ * Behaviour switches for silvershop-suite/auth. Configured in `_config/auth.yml`; override per project
  * in `app/_config/*.yml` under `SilverShop\Auth\AuthConfig`.
  */
 class AuthConfig
@@ -43,7 +43,7 @@ class AuthConfig
     private static bool $consent_required = true;
 
     /**
-     * 'auto' = show the newsletter opt-in only when silvershop/newsletter is installed.
+     * 'auto' = show the newsletter opt-in only when silvershop-suite/newsletter is installed.
      * 'always' forces it on, 'never' hides it.
      */
     private static string $newsletter_optin = 'auto';

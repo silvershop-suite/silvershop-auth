@@ -18,7 +18,7 @@ SilverShop\Auth\AuthConfig:
   # Require the AgreeTerms consent checkbox on registration (always when true; otherwise
   # only when a TermsPage exists). NL/GDPR default: explicit consent.
   consent_required: true
-  # 'auto' = show the newsletter opt-in only when silvershop/newsletter is installed.
+  # 'auto' = show the newsletter opt-in only when silvershop-suite/newsletter is installed.
   newsletter_optin: 'auto'
 SilverStripe\Security\Security:
   extensions:

@@ -1,5 +1,5 @@
-<%-- silvershop/auth — default (unstyled) register form template.
-     Plain core field-holder markup so the form works on any theme; silvershop/storefront overrides
+<%-- silvershop-suite/auth — default (unstyled) register form template.
+     Plain core field-holder markup so the form works on any theme; silvershop-suite/storefront overrides
      this with the token-based two-panel layout + strength meter + linked consent. --%>
 <form $FormAttributes>
     <% if $Message %>

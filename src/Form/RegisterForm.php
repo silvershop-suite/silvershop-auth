@@ -140,7 +140,7 @@ class RegisterForm extends Form
         if ($mode === 'never') {
             return false;
         }
-        // 'auto' — only when silvershop/newsletter is installed.
+        // 'auto' — only when silvershop-suite/newsletter is installed.
         return class_exists('SilverShop\\Newsletter\\Model\\NewsletterSubscription');
     }
 
@@ -217,7 +217,7 @@ class RegisterForm extends Form
     }
 
     /**
-     * Opt the new member into the newsletter via silvershop/newsletter when installed (soft dependency).
+     * Opt the new member into the newsletter via silvershop-suite/newsletter when installed (soft dependency).
      * The service decides the double-opt-in flow; a signed-in member is auto-confirmed.
      */
     protected function subscribeToNewsletter(Member $member): void
