@@ -10,6 +10,7 @@ nl:
     Password: 'Wachtwoord'
     AgreeTerms: 'Ik ga akkoord met de Algemene voorwaarden en het Privacybeleid.'
     Newsletter: 'Mail me nieuwe producten, nieuws en af en toe een aanbieding.'
+    CheckFields: 'Controleer het gemarkeerde veld hieronder.'
     CreateAccount: 'Account aanmaken'
     CreateFailed: 'Je account kon niet worden aangemaakt. Probeer het opnieuw.'
   SilverShop\Auth\Extension\LogoutHandlerExtension:

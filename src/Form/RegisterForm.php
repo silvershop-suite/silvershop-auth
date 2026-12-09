@@ -11,6 +11,7 @@ use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPResponse;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Core\Validation\ValidationException;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\CheckboxField;
 use SilverStripe\Forms\ConfirmedPasswordField;
 use SilverStripe\Forms\EmailField;
@@ -174,8 +175,17 @@ class RegisterForm extends Form
                 $member->write();
             }
         } catch (ValidationException $exception) {
+            $result = $exception->getResult();
             $form->setSessionData($data);
-            $form->setSessionValidationResult($exception->getResult());
+            $form->setSessionValidationResult($result);
+            // silvershop/core 6.4 reports these errors on their field (e.g. an email that already has an account).
+            // The summary at the top is what gets focus and is announced, so it says there is something to fix.
+            if (!$this->hasFormMessage($result)) {
+                $form->sessionMessage(
+                    _t(self::class . '.CheckFields', 'Please check the field marked below.'),
+                    ValidationResult::TYPE_ERROR
+                );
+            }
             return $controller->redirectBack();
         }
 
@@ -254,5 +264,19 @@ class RegisterForm extends Form
         }
 
         return DBField::create_field('Varchar', '/')->getValue();
+    }
+
+    /**
+     * Whether the result has a message for the form as a whole (not about one field).
+     */
+    private function hasFormMessage(ValidationResult $result): bool
+    {
+        foreach ($result->getMessages() as $message) {
+            if (empty($message['fieldName'])) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -108,6 +108,11 @@ class RegisterFormTest extends SapphireTest
         $this->assertInstanceOf(HTTPResponse::class, $response);
         $this->assertSame(302, $response->getStatusCode(), 'Redirects back to the form');
         $this->assertNotEmpty($form->getSessionValidationResult(), 'Errors are stored for restoreFormState');
+        $fields = array_map(
+            static fn (array $message): string => (string) ($message['fieldName'] ?? ''),
+            $form->getSessionValidationResult()->getMessages()
+        );
+        $this->assertContains('', $fields, 'A message for the summary at the top of the form');
     }
 
     public function testWeakPasswordFailsFieldValidation(): void

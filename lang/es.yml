@@ -10,6 +10,7 @@ es:
     Password: 'Contraseña'
     AgreeTerms: 'Acepto los Términos y Condiciones y la Política de Privacidad.'
     Newsletter: 'Envíame nuevos productos, novedades y ofertas ocasionales.'
+    CheckFields: 'Revisa el campo marcado abajo.'
     CreateAccount: 'Crear cuenta'
     CreateFailed: 'No se pudo crear tu cuenta. Inténtalo de nuevo.'
   SilverShop\Auth\Extension\LogoutHandlerExtension:

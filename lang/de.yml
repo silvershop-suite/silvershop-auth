@@ -10,6 +10,7 @@ de:
     Password: 'Passwort'
     AgreeTerms: 'Ich stimme den AGB und der Datenschutzerklärung zu.'
     Newsletter: 'Sende mir neue Produkte, Neuigkeiten und gelegentliche Angebote.'
+    CheckFields: 'Bitte prüfe das markierte Feld unten.'
     CreateAccount: 'Konto erstellen'
     CreateFailed: 'Dein Konto konnte nicht erstellt werden. Bitte versuche es erneut.'
   SilverShop\Auth\Extension\LogoutHandlerExtension:

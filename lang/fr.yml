@@ -10,6 +10,7 @@ fr:
     Password: 'Mot de passe'
     AgreeTerms: "J'accepte les Conditions générales et la Politique de confidentialité."
     Newsletter: 'Envoyez-moi les nouveautés, les actualités et des offres occasionnelles.'
+    CheckFields: 'Veuillez vérifier le champ indiqué ci-dessous.'
     CreateAccount: 'Créer un compte'
     CreateFailed: "Désolé, nous n'avons pas pu créer votre compte. Veuillez réessayer."
   SilverShop\Auth\Extension\LogoutHandlerExtension:
