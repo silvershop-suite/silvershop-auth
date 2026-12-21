@@ -6,9 +6,11 @@ namespace SilverShop\Auth\Extension;
 
 use SilverShop\Auth\AuthTemplateGlobals;
 use SilverShop\Auth\AuthConfig;
+use SilverShop\Auth\Control\CustomerLogoutHandler;
 use SilverShop\Page\AccountPage;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Core\Extension;
+use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\Form;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Security\CMSSecurity;
@@ -34,6 +36,27 @@ class SecurityExtension extends Extension
     public function onBeforeSecurityLogin(): void
     {
         $this->applyAccountRedirectDests();
+        $this->saySignedOut();
+    }
+
+    /**
+     * On the sign-in page right after signing out ({@see CustomerLogoutHandler}), not again above a refused sign-in.
+     */
+    private function saySignedOut(): void
+    {
+        $owner = $this->getOwner();
+        $request = $owner->getRequest();
+        if (
+            !$request->getVar(CustomerLogoutHandler::SIGNED_OUT)
+            || Security::getCurrentUser()
+            || $request->getSession()->get('FormInfo.MemberLoginForm_LoginForm.result')
+        ) {
+            return;
+        }
+        $owner->setSessionMessage(
+            _t(self::class . '.SignedOut', "You're signed out. See you soon."),
+            ValidationResult::TYPE_GOOD
+        );
     }
 
     /**

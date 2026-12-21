@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace SilverShop\Auth\Tests\Control;
 
+use SilverShop\Auth\AuthConfig;
 use SilverShop\Auth\Control\RegisterController;
 use SilverShop\Checkout\CheckoutConfig;
 use SilverShop\Page\AccountPage;
@@ -13,10 +14,13 @@ use SilverStripe\Control\Session;
 use SilverStripe\Dev\FunctionalTest;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
+use SilverStripe\View\SSViewer;
 
 class RegisterControllerTest extends FunctionalTest
 {
     protected $usesDatabase = true;
+
+    protected static $disable_themes = false;
 
     public function testRegisterFormHasExpectedFields(): void
     {
@@ -30,6 +34,21 @@ class RegisterControllerTest extends FunctionalTest
             );
         }
         $this->assertNotNull($form->Actions()->fieldByName('action_doRegister'), 'Has a doRegister action');
+    }
+
+    public function testTheAddressOfThePageCanBeChanged(): void
+    {
+        $this->logOut();
+        CheckoutConfig::config()->set('member_creation_enabled', true);
+        SSViewer::set_themes(['silvershop-suite/auth:/tests/php/theme', '$default']);
+        $this->assertSame(200, $this->get('register')->getStatusCode());
+
+        AuthConfig::config()->set('register_url_segment', '/klant/aanmelden/');
+        $page = $this->get('klant/aanmelden');
+        $this->assertSame(200, $page->getStatusCode());
+        $this->assertMatchesRegularExpression('#action="[^"]*klant/aanmelden/RegisterForm#', (string) $page->getBody());
+        $this->assertStringStartsWith('klant/aanmelden', RegisterController::create()->Link());
+        $this->assertSame(404, $this->get('register')->getStatusCode(), 'the old address is free again');
     }
 
     public function testReturns404WhenMemberCreationDisabled(): void

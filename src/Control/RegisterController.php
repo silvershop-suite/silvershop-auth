@@ -17,7 +17,7 @@ use SilverStripe\Security\Security;
 
 /**
  * Standalone customer create-account page at `/register` (segment configurable via
- * {@link AuthConfig::$register_url_segment}, routed in `_config/auth.yml`).
+ * {@link AuthConfig::$register_url_segment}, routed in {@link \SilverShop\Auth\Extension\DirectorExtension}).
  *
  * Renders with the same holder-Page technique {@link Security} uses, so the form appears inside the
  * storefront theme's Page.ss shell (templates `['SilverShop\Auth\Register', 'Page']` → the theme's
@@ -31,15 +31,17 @@ class RegisterController extends Controller
         'RegisterForm',
     ];
 
-    private static string $url_segment = 'register';
+    /**
+     * The address of the page, without slashes around it.
+     */
+    public static function segment(): string
+    {
+        return trim((string) AuthConfig::config()->get('register_url_segment'), '/') ?: 'register';
+    }
 
     public function Link($action = null)
     {
-        return Controller::join_links(
-            AuthConfig::config()->get('register_url_segment'),
-            $action,
-            '/'
-        );
+        return Controller::join_links(self::segment(), $action, '/');
     }
 
     /**
@@ -87,7 +89,7 @@ class RegisterController extends Controller
 
         $holderPage = Injector::inst()->create($pageClass);
         $holderPage->Title = $title;
-        $holderPage->URLSegment = (string) AuthConfig::config()->get('register_url_segment');
+        $holderPage->URLSegment = self::segment();
         // Random negative ID so the holder is never cached by ID.
         $holderPage->ID = -1 * random_int(1, 10000000);
 

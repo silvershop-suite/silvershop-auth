@@ -27,11 +27,13 @@
         "php": "^8.3",
         "silverstripe/framework": "^6.0",
         "silverstripe/cms": "^6",
-        "silvershop/core": "^6"
+        "silvershop/core": "^6.2"
     },
     "require-dev": {
         "cambis/silverstan": "^2.1",
+        "silvershop-suite/newsletter": "^1.4",
         "silverstripe/recipe-testing": "^4",
+        "silverstripe/spamprotection": "^5",
         "silverstripe/sqlite3": "^4",
         "squizlabs/php_codesniffer": "^3.0"
     },
@@ -40,7 +42,7 @@
         "silverstripe/mfa": "Adds a second-factor step, rendered inside the same login shell.",
         "silvershop-suite/newsletter": "Shows a GDPR newsletter opt-in checkbox (double opt-in) on the registration form.",
         "silverstripe/spamprotection": "Adds spam protection (e.g. reCAPTCHA) plus a honeypot to the registration form.",
-        "silvershop-suite/storefront": "Ships the fully styled Security + register templates the module lights up (the module itself only ships functional unstyled fallbacks)."
+        "silvershop-suite/storefront-components": "Styled sign-in, password and register pages that follow the site's own look (the module itself only ships functional unstyled fallbacks)."
     },
     "scripts": {
         "test": "vendor/bin/phpunit",

@@ -4,6 +4,8 @@ it:
     Lede: 'Crea un account per seguire i tuoi ordini e pagare più velocemente la prossima volta.'
     HaveAccount: 'Hai già un account? Accedi'
   SilverShop\Auth\Form\RegisterForm:
+    TooManyAttempts: 'Troppi tentativi. Riprova tra qualche minuto.'
+    CheckYourEmail: 'Grazie. Abbiamo inviato un''email con il passaggio successivo a {email}.'
     FirstName: 'Nome'
     Surname: 'Cognome'
     Email: 'Email'
@@ -13,7 +15,7 @@ it:
     CheckFields: 'Controlla il campo evidenziato qui sotto.'
     CreateAccount: 'Crea account'
     CreateFailed: 'Non è stato possibile creare il tuo account. Riprova.'
-  SilverShop\Auth\Extension\LogoutHandlerExtension:
+  SilverShop\Auth\Extension\SecurityExtension:
     SignedOut: 'Hai effettuato il logout. A presto.'
   SilverStripe\Security\Member:
     ERRORWRONGCRED: 'Email o password non corrispondono. Riprova o reimposta la password.'
@@ -27,3 +29,10 @@ it:
   SilverShop\Page\AccountPage:
     Login: 'Accedi per vedere il tuo account. Nuovo qui? Crea un account qui sotto, oppure verrà creato automaticamente al primo ordine.'
     LoginAgain: 'Hai effettuato il logout. Accedi di nuovo qui sotto per riprendere da dove avevi lasciato.'
+  SilverShop\Auth\Service\ExistingAccountNotice:
+    Subject: 'Hai già un account'
+    Title: 'Hai già un account'
+    Intro: 'Qualcuno, forse tu, ha provato a creare un account con questo indirizzo email. Ne esiste già uno.'
+    SignIn: 'Accedi'
+    Forgot: 'Password dimenticata? Scegline una nuova:'
+    Ignore: 'Se non eri tu, puoi ignorare questa email. Non è cambiato nulla.'

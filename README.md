@@ -12,14 +12,15 @@ to their account after signing in, and exposes an **authenticator-agnostic "othe
 so social / passwordless methods slot in without template changes.
 
 The module ships functional, unstyled fallback templates so it works on any theme (including the
-Silverstripe starter theme). [`silvershop-suite/storefront`](https://github.com/silvershop-suite/silvershop-storefront)
-ships the fully styled templates.
+Silverstripe starter theme). The "sign in and register" part of
+[`silvershop-suite/storefront-components`](https://github.com/silvershop-suite/silvershop-storefront-components)
+ships styled ones that follow the site's own look.
 
 ## Requirements
 
 - PHP 8.3+
 - `silverstripe/framework` ^6, `silverstripe/cms` ^6
-- `silvershop/core` ^6
+- `silvershop/core` ^6.2
 
 Optional (soft dependencies, picked up automatically when present):
 
@@ -31,7 +32,7 @@ Optional (soft dependencies, picked up automatically when present):
 
 ## How it works
 
-### Neutralising login-forms (option C)
+### Neutralising login-forms
 
 `_config.php` removes login-forms' `EnablerExtension` from `Security` at boot, guarded by `class_exists()`
 and the `frontend_security` flag:
@@ -57,22 +58,37 @@ When `redirect_to_account` is on and the project has not set its own destination
 `Security.default_login_dest` and `Security.default_reset_password_dest` at the `AccountPage` at runtime,
 so a customer with no `BackURL` lands on their account rather than the home page.
 
+### After signing out
+
+The customer lands on the sign-in page with "You're signed out. See you soon.". A link with its own `BackURL`, such as the one
+in the CMS, goes there.
+
 ## Configuration
 
 ```yaml
 SilverShop\Auth\AuthConfig:
   frontend_security: true          # neutralise login-forms; render in the shop theme
-  register_url_segment: 'register' # URL of the standalone create-account page
+  register_url_segment: 'register' # address of the create-account page, e.g. 'klant/aanmelden'
   primary_authenticator: 'default' # which Security.Authenticators key is THE sign-in form
   redirect_to_account: true        # default_login_dest / default_reset_password_dest -> AccountPage
   consent_required: true           # require the AgreeTerms checkbox on registration
   newsletter_optin: 'auto'         # auto | always | never (auto = when silvershop-suite/newsletter is installed)
+  register_max_attempts: 10        # at most this many tries per visitor ...
+  register_attempt_minutes: 10     # ... within this many minutes
+  existing_account_notice_minutes: 60 # at most one "you already have an account" email per address in this time
 ```
+
+### An address that already has an account
+
+The form doesn't say so, because that would tell anybody which addresses have an account. It answers "Thanks. We sent an
+email to … with the next step.", and the owner gets an email with a link to sign in and one to choose a new password
+(templates `SilverShop/Auth/Email/ExistingAccountEmail.ss` and `ExistingAccountEmailPlain.ss`). A new account is signed in
+right away.
 
 ## Theming guide
 
-The module owns the flow + config; your theme owns the look. Override these template paths in your theme
-(`silvershop-suite/storefront` already does):
+The module owns the flow + config; your theme owns the look. Turn on the sign-in part of
+`silvershop-suite/storefront-components`, or override these template paths in your theme:
 
 | Screen | Template path (under `templates/`) |
 |---|---|

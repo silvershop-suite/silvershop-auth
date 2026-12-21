@@ -4,18 +4,24 @@ declare(strict_types=1);
 
 namespace SilverShop\Auth\Tests\Form;
 
+use RuntimeException;
 use SilverShop\Auth\AuthConfig;
 use SilverShop\Auth\Control\RegisterController;
 use SilverShop\Checkout\CheckoutConfig;
 use SilverShop\Extension\ShopConfigExtension;
+use SilverShop\Newsletter\Model\NewsletterSubscription;
+use SilverShop\Newsletter\Service\NewsletterService;
+use SilverShop\Auth\Tests\Stub\StubSpamProtector;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\HTTPResponse;
 use SilverStripe\Control\Session;
+use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\Security\Group;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 use SilverStripe\SiteConfig\SiteConfig;
+use SilverStripe\SpamProtection\Extension\FormSpamProtectionExtension;
 
 class RegisterFormTest extends SapphireTest
 {
@@ -28,6 +34,10 @@ class RegisterFormTest extends SapphireTest
         parent::setUp();
         CheckoutConfig::config()->set('member_creation_enabled', true);
         AuthConfig::config()->set('consent_required', true);
+        // The attempt and email limits count across tests otherwise.
+        Injector::inst()->get(\Psr\SimpleCache\CacheInterface::class . '.RateLimiter')->clear();
+        $this->clearEmails();
+        $this->logOut();
     }
 
     protected function tearDown(): void
@@ -91,7 +101,11 @@ class RegisterFormTest extends SapphireTest
         $this->assertSame((int) $member->ID, (int) $current->ID);
     }
 
-    public function testDuplicateEmailIsRejected(): void
+    /**
+     * An address that already has an account: no duplicate, and the form doesn't say the address has an account (anybody
+     * could find out who is a customer). The owner gets an email instead, at most one per hour.
+     */
+    public function testExistingAddressGetsANeutralAnswerAndTheOwnerAnEmail(): void
     {
         $existing = Member::create(['Email' => 'dup@example.com', 'FirstName' => 'Existing']);
         $existing->write();
@@ -107,12 +121,89 @@ class RegisterFormTest extends SapphireTest
         );
         $this->assertInstanceOf(HTTPResponse::class, $response);
         $this->assertSame(302, $response->getStatusCode(), 'Redirects back to the form');
-        $this->assertNotEmpty($form->getSessionValidationResult(), 'Errors are stored for restoreFormState');
-        $fields = array_map(
-            static fn (array $message): string => (string) ($message['fieldName'] ?? ''),
+        $messages = $form->getSessionValidationResult()->getMessages();
+        $this->assertCount(1, $messages);
+        $this->assertSame('good', $messages[0]['messageType'] ?? '');
+        $this->assertStringContainsString('We sent an email to dup@example.com', (string) $messages[0]['message']);
+        $this->assertStringNotContainsString('already', strtolower((string) $messages[0]['message']));
+        $this->assertNull(Security::getCurrentUser(), 'Nobody is signed in');
+        $this->assertEmailSent('dup@example.com', null, '/already have an account/');
+
+        $this->clearEmails();
+        $form->doRegister($this->validData('dup@example.com'), $form);
+        $this->assertNull($this->findEmail('dup@example.com'), 'At most one email per hour to the same address');
+    }
+
+    /**
+     * The box for the newsletter: the address isn't confirmed yet, so they get the email to confirm it.
+     */
+    public function testTheNewsletterBoxAsksToConfirmTheAddress(): void
+    {
+        $form = $this->makeController()->RegisterForm();
+        $this->assertNotNull($form->Fields()->dataFieldByName('Newsletter'), 'the module is installed');
+        $form->doRegister($this->validData() + ['Newsletter' => '1'], $form);
+
+        $member = Security::getCurrentUser();
+        $this->assertNotNull($member, 'signed in');
+        $subscription = NewsletterSubscription::get()->filter('Email', 'mila@example.com')->first();
+        $this->assertInstanceOf(NewsletterSubscription::class, $subscription);
+        $this->assertSame(NewsletterSubscription::STATUS_PENDING, $subscription->Status);
+        $this->assertSame('account', $subscription->Source);
+        $this->assertSame((int) $member->ID, (int) $subscription->MemberID);
+        $this->assertNotNull($this->findEmail('mila@example.com'), 'the email to confirm');
+    }
+
+    /**
+     * silverstripe/spamprotection often comes along with a forms module: without a chosen service it used to break this
+     * page and the sign-in page.
+     */
+    public function testSpamProtectionOnlyWhenTheSiteChoseOne(): void
+    {
+        $form = $this->makeController()->RegisterForm();
+        $this->assertTrue($form->hasMethod('enableSpamProtection'), 'the module is installed');
+        $this->assertNull($form->Fields()->dataFieldByName('Captcha'));
+
+        FormSpamProtectionExtension::config()->set('default_spam_protector', StubSpamProtector::class);
+        $form = $this->makeController()->RegisterForm();
+        $this->assertNotNull($form->Fields()->dataFieldByName('Captcha'));
+    }
+
+    public function testANewsletterThatFailsDoesNotStopTheCustomer(): void
+    {
+        Injector::inst()->registerService(new class {
+            public function subscribe(): never
+            {
+                throw new RuntimeException('down');
+            }
+        }, NewsletterService::class);
+        $form = $this->makeController()->RegisterForm();
+        $response = $form->doRegister($this->validData() + ['Newsletter' => '1'], $form);
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame('mila@example.com', Security::getCurrentUser()?->Email);
+    }
+
+    /**
+     * At most a few attempts per visitor: no new account and no email after the limit.
+     */
+    public function testTooManyAttemptsAreRefused(): void
+    {
+        AuthConfig::config()->set('register_max_attempts', 2);
+        $existing = Member::create(['Email' => 'dup@example.com', 'FirstName' => 'Existing']);
+        $existing->write();
+        $controller = $this->makeController();
+        $form = $controller->RegisterForm();
+
+        $form->doRegister($this->validData('dup@example.com'), $form);
+        $form->doRegister($this->validData('dup@example.com'), $form);
+        $form->doRegister($this->validData('new@example.com'), $form);
+
+        $this->assertNull(Member::get()->filter('Email', 'new@example.com')->first(), 'The third attempt is refused');
+        $texts = array_map(
+            static fn (array $message): string => (string) ($message['message'] ?? ''),
             $form->getSessionValidationResult()->getMessages()
         );
-        $this->assertContains('', $fields, 'A message for the summary at the top of the form');
+        $this->assertStringContainsString('Too many attempts', implode(' ', $texts));
     }
 
     public function testWeakPasswordFailsFieldValidation(): void

@@ -7,7 +7,7 @@ SilverShop\Auth\AuthConfig:
   # Neutralise silverstripe/login-forms so Security renders inside the shop theme's Page.ss.
   # Set to false to keep the stock CMS-styled login screen (login-forms stays active).
   frontend_security: true
-  # URL segment of the standalone create-account page (Director rule below).
+  # Address of the standalone create-account page.
   register_url_segment: 'register'
   # Which Security.Authenticators key renders as THE sign-in form; every other
   # authenticator's LoginForm drops into the "or continue with" slot.
@@ -23,9 +23,9 @@ SilverShop\Auth\AuthConfig:
 SilverStripe\Security\Security:
   extensions:
     - SilverShop\Auth\Extension\SecurityExtension
-SilverStripe\Security\MemberAuthenticator\LogoutHandler:
-  extensions:
-    - SilverShop\Auth\Extension\LogoutHandlerExtension
 SilverStripe\Control\Director:
-  rules:
-    'register//$Action/$ID': SilverShop\Auth\Control\RegisterController
+  extensions:
+    - SilverShop\Auth\Extension\DirectorExtension
+SilverStripe\Core\Injector\Injector:
+  SilverStripe\Security\MemberAuthenticator\LogoutHandler:
+    class: SilverShop\Auth\Control\CustomerLogoutHandler

@@ -4,6 +4,8 @@ de:
     Lede: 'Erstelle ein Konto, um deine Bestellungen zu verfolgen und beim nächsten Mal schneller zu bezahlen.'
     HaveAccount: 'Schon ein Konto? Anmelden'
   SilverShop\Auth\Form\RegisterForm:
+    TooManyAttempts: 'Zu viele Versuche. Bitte versuchen Sie es in ein paar Minuten erneut.'
+    CheckYourEmail: 'Danke. Wir haben eine E-Mail mit dem nächsten Schritt an {email} gesendet.'
     FirstName: 'Vorname'
     Surname: 'Nachname'
     Email: 'E-Mail'
@@ -13,7 +15,7 @@ de:
     CheckFields: 'Bitte prüfe das markierte Feld unten.'
     CreateAccount: 'Konto erstellen'
     CreateFailed: 'Dein Konto konnte nicht erstellt werden. Bitte versuche es erneut.'
-  SilverShop\Auth\Extension\LogoutHandlerExtension:
+  SilverShop\Auth\Extension\SecurityExtension:
     SignedOut: 'Du bist abgemeldet. Bis bald.'
   SilverStripe\Security\Member:
     ERRORWRONGCRED: 'E-Mail oder Passwort stimmen nicht. Bitte versuche es erneut oder setze dein Passwort zurück.'
@@ -27,3 +29,10 @@ de:
   SilverShop\Page\AccountPage:
     Login: 'Melde dich an, um dein Konto zu sehen. Neu hier? Erstelle unten ein Konto — oder es wird bei deiner ersten Bestellung automatisch erstellt.'
     LoginAgain: 'Du wurdest abgemeldet. Melde dich unten erneut an, um fortzufahren.'
+  SilverShop\Auth\Service\ExistingAccountNotice:
+    Subject: 'Sie haben bereits ein Konto'
+    Title: 'Sie haben bereits ein Konto'
+    Intro: 'Jemand, vielleicht Sie, wollte mit dieser E-Mail-Adresse ein Konto anlegen. Es gibt bereits eines.'
+    SignIn: 'Anmelden'
+    Forgot: 'Passwort vergessen? Wählen Sie ein neues:'
+    Ignore: 'Waren Sie das nicht, können Sie diese E-Mail ignorieren. Es hat sich nichts geändert.'

@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace SilverShop\Auth\Form;
 
+use Psr\Log\LoggerInterface;
 use SilverShop\Auth\AuthConfig;
+use SilverShop\Auth\Service\ExistingAccountNotice;
 use SilverShop\Checkout\ShopMemberFactory;
 use SilverShop\Extension\ShopConfigExtension;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPResponse;
+use SilverStripe\Core\Cache\RateLimiter;
 use SilverStripe\Core\Injector\Injector;
 use SilverStripe\Core\Validation\ValidationException;
 use SilverStripe\Core\Validation\ValidationResult;
@@ -21,9 +24,11 @@ use SilverStripe\Forms\FormAction;
 use SilverStripe\Forms\HiddenField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\Forms\Validation\RequiredFieldsValidator;
+use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\FieldType\DBField;
 use SilverStripe\Security\IdentityStore;
 use SilverStripe\Security\Member;
+use Throwable;
 
 /**
  * Customer create-account form. Mirrors what SilverShop's checkout membership step does
@@ -44,10 +49,23 @@ class RegisterForm extends Form
 
         parent::__construct($controller, $name, $fields, $actions, $validator);
 
-        // Spam protection + honeypot when silverstripe/spamprotection is installed (soft dependency).
-        $enableSpamProtection = 'enableSpamProtection';
-        if ($this->hasMethod($enableSpamProtection)) {
-            call_user_func([$this, $enableSpamProtection]);
+        $this->protectAgainstSpam();
+    }
+
+    /**
+     * The spam check the site has chosen for its forms (silverstripe/spamprotection, a soft dependency). Installed without
+     * a choice, for example along with a forms module, it would throw: then the form goes without.
+     */
+    private function protectAgainstSpam(): void
+    {
+        $extension = 'SilverStripe\\SpamProtection\\Extension\\FormSpamProtectionExtension';
+        $enable = 'enableSpamProtection';
+        if (
+            class_exists($extension)
+            && $this->hasMethod($enable)
+            && call_user_func([$extension, 'get_protector']) !== null
+        ) {
+            call_user_func([$this, $enable]);
         }
     }
 
@@ -149,14 +167,42 @@ class RegisterForm extends Form
      * Create the member, add to the customer group, opt into the newsletter, sign in and redirect.
      *
      * Field-level validation (required fields, email format, password match + strength) has already
-     * run and redirected back on failure before this handler is reached; the only business failure
-     * left is a duplicate email, which ShopMemberFactory raises.
+     * run and redirected back on failure before this handler is reached. An address that already has an account gets
+     * a neutral answer ("check your email") and its owner an email; ShopMemberFactory's duplicate check stays as a
+     * fallback.
      *
      * @param array<string,mixed> $data
      */
     public function doRegister(array $data, Form $form): HTTPResponse
     {
         $controller = $this->getController();
+
+        // At most a few attempts per visitor: the form can't be used to try many addresses or to send many emails.
+        $limiter = $this->attemptLimiter();
+        if (!$limiter->canAccess()) {
+            $form->sessionMessage(
+                _t(self::class . '.TooManyAttempts', 'Too many attempts. Please try again in a few minutes.'),
+                ValidationResult::TYPE_ERROR
+            );
+            return $controller->redirectBack();
+        }
+        $limiter->hit();
+
+        // An address that already has an account: the form doesn't say so (it would tell anybody which addresses have
+        // one), the owner gets an email to sign in or reset the password.
+        $existing = $this->existingMember((string) ($data['Email'] ?? ''));
+        if ($existing instanceof Member) {
+            ExistingAccountNotice::create()->send($existing);
+            $form->sessionMessage(
+                _t(
+                    self::class . '.CheckYourEmail',
+                    'Thanks. We sent an email to {email} with the next step.',
+                    ['email' => (string) $existing->Email]
+                ),
+                ValidationResult::TYPE_GOOD
+            );
+            return $controller->redirectBack();
+        }
 
         $passwordRaw = $data['Password'] ?? '';
         $password = is_array($passwordRaw) ? (string) ($passwordRaw['_Password'] ?? '') : (string) $passwordRaw;
@@ -227,8 +273,9 @@ class RegisterForm extends Form
     }
 
     /**
-     * Opt the new member into the newsletter via silvershop-suite/newsletter when installed (soft dependency).
-     * The service decides the double-opt-in flow; a signed-in member is auto-confirmed.
+     * Opt the new customer into the newsletter via silvershop-suite/newsletter when installed (soft dependency). Nobody
+     * has checked yet that the address is theirs, so not as a member (those are confirmed at once): they get the email to
+     * confirm it. The account exists already, so a newsletter that fails never stops the customer.
      */
     protected function subscribeToNewsletter(Member $member): void
     {
@@ -241,12 +288,22 @@ class RegisterForm extends Form
         if (!is_object($service) || !method_exists($service, $subscribe)) {
             return;
         }
-        call_user_func([$service, $subscribe], (string) $member->Email, [
-            'Source' => 'register',
-            'FirstName' => (string) $member->FirstName,
-            'Surname' => (string) $member->Surname,
-            'Member' => $member,
-        ]);
+        try {
+            $subscription = call_user_func([$service, $subscribe], (string) $member->Email, [
+                'Source' => 'account',
+                'FirstName' => (string) $member->FirstName,
+                'Surname' => (string) $member->Surname,
+            ]);
+            if ($subscription instanceof DataObject && !$subscription->getField('MemberID')) {
+                $subscription->setField('MemberID', $member->ID);
+                $subscription->write();
+            }
+        } catch (Throwable $e) {
+            Injector::inst()->get(LoggerInterface::class)->error(
+                sprintf('Auth: member %d could not be signed up for the newsletter', $member->ID),
+                ['exception' => $e]
+            );
+        }
     }
 
     /**
@@ -264,6 +321,32 @@ class RegisterForm extends Form
         }
 
         return DBField::create_field('Varchar', '/')->getValue();
+    }
+
+    /**
+     * The member that already has this email address (the unique identifier field), if any.
+     */
+    protected function existingMember(string $email): ?Member
+    {
+        $email = trim($email);
+        if ($email === '') {
+            return null;
+        }
+        $field = (string) (Member::config()->get('unique_identifier_field') ?: 'Email');
+
+        return Member::get()->filter($field, $email)->first();
+    }
+
+    protected function attemptLimiter(): RateLimiter
+    {
+        $request = $this->getController()->getRequest();
+        $ip = $request ? (string) $request->getIP() : '';
+
+        return RateLimiter::create(
+            'silvershop-auth-register-' . md5($ip),
+            max(1, (int) AuthConfig::config()->get('register_max_attempts')),
+            max(1, (int) AuthConfig::config()->get('register_attempt_minutes'))
+        );
     }
 
     /**

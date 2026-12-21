@@ -4,6 +4,8 @@ fr:
     Lede: 'Créez un compte pour suivre vos commandes et payer plus vite la prochaine fois.'
     HaveAccount: 'Vous avez déjà un compte ? Se connecter'
   SilverShop\Auth\Form\RegisterForm:
+    TooManyAttempts: 'Trop de tentatives. Veuillez réessayer dans quelques minutes.'
+    CheckYourEmail: 'Merci. Nous avons envoyé un e-mail avec la prochaine étape à {email}.'
     FirstName: 'Prénom'
     Surname: 'Nom'
     Email: 'E-mail'
@@ -13,7 +15,7 @@ fr:
     CheckFields: 'Veuillez vérifier le champ indiqué ci-dessous.'
     CreateAccount: 'Créer un compte'
     CreateFailed: "Désolé, nous n'avons pas pu créer votre compte. Veuillez réessayer."
-  SilverShop\Auth\Extension\LogoutHandlerExtension:
+  SilverShop\Auth\Extension\SecurityExtension:
     SignedOut: 'Vous êtes déconnecté. À bientôt.'
   SilverStripe\Security\Member:
     ERRORWRONGCRED: "L'e-mail ou le mot de passe ne correspond pas. Réessayez ou réinitialisez votre mot de passe."
@@ -27,3 +29,10 @@ fr:
   SilverShop\Page\AccountPage:
     Login: "Connectez-vous pour accéder à votre compte. Nouveau ? Créez un compte ci-dessous — ou il sera créé automatiquement lors de votre première commande."
     LoginAgain: 'Vous avez été déconnecté. Reconnectez-vous ci-dessous pour reprendre où vous en étiez.'
+  SilverShop\Auth\Service\ExistingAccountNotice:
+    Subject: 'Vous avez déjà un compte'
+    Title: 'Vous avez déjà un compte'
+    Intro: 'Quelqu''un, peut-être vous, a essayé de créer un compte avec cette adresse e-mail. Il en existe déjà un.'
+    SignIn: 'Se connecter'
+    Forgot: 'Mot de passe oublié ? Choisissez-en un nouveau :'
+    Ignore: 'Si ce n''était pas vous, vous pouvez ignorer cet e-mail. Rien n''a changé.'

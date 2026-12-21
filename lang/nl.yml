@@ -4,6 +4,8 @@ nl:
     Lede: 'Maak een account aan om je bestellingen te volgen en de volgende keer sneller af te rekenen.'
     HaveAccount: 'Heb je al een account? Inloggen'
   SilverShop\Auth\Form\RegisterForm:
+    TooManyAttempts: 'Te veel pogingen. Probeer het over een paar minuten opnieuw.'
+    CheckYourEmail: 'Bedankt. We hebben een e-mail met de volgende stap naar {email} gestuurd.'
     FirstName: 'Voornaam'
     Surname: 'Achternaam'
     Email: 'E-mailadres'
@@ -13,7 +15,7 @@ nl:
     CheckFields: 'Controleer het gemarkeerde veld hieronder.'
     CreateAccount: 'Account aanmaken'
     CreateFailed: 'Je account kon niet worden aangemaakt. Probeer het opnieuw.'
-  SilverShop\Auth\Extension\LogoutHandlerExtension:
+  SilverShop\Auth\Extension\SecurityExtension:
     SignedOut: 'Je bent uitgelogd. Tot snel.'
   SilverStripe\Security\Member:
     ERRORWRONGCRED: 'Het e-mailadres of wachtwoord klopt niet. Probeer het opnieuw of stel je wachtwoord opnieuw in.'
@@ -27,3 +29,10 @@ nl:
   SilverShop\Page\AccountPage:
     Login: 'Log in om je account te bekijken. Nieuw hier? Maak hieronder een account aan — of het wordt automatisch aangemaakt bij je eerste bestelling.'
     LoginAgain: 'Je bent uitgelogd. Log hieronder opnieuw in om verder te gaan waar je gebleven was.'
+  SilverShop\Auth\Service\ExistingAccountNotice:
+    Subject: 'Je hebt al een account'
+    Title: 'Je hebt al een account'
+    Intro: 'Iemand, misschien jij, probeerde een account te maken met dit e-mailadres. Er is er al een.'
+    SignIn: 'Inloggen'
+    Forgot: 'Wachtwoord vergeten? Kies een nieuw wachtwoord:'
+    Ignore: 'Was dit niet jij? Dan kun je deze e-mail negeren. Er is niets veranderd.'

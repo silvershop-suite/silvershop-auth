@@ -47,4 +47,17 @@ class AuthConfig
      * 'always' forces it on, 'never' hides it.
      */
     private static string $newsletter_optin = 'auto';
+
+    /**
+     * Since 1.0: at most this many create-account attempts per visitor (IP) within `register_attempt_minutes`.
+     */
+    private static int $register_max_attempts = 10;
+
+    private static int $register_attempt_minutes = 10;
+
+    /**
+     * Since 1.0: an address that already has an account gets at most one "you already have an account" email within this many
+     * minutes.
+     */
+    private static int $existing_account_notice_minutes = 60;
 }
